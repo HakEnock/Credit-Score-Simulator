@@ -2,7 +2,7 @@
 
 ## An Explainable Credit Assessment Application
 
-Credit Score Simulator is a Java desktop application that allows a user to create fictional borrower profiles, add credit accounts to those profiles, and generate a simulated credit score. The score will be based on simplified North American credit factors such as payment history, credit utilization, and length of credit history. The application will also explain how each factor affected the final score.
+Credit Score Simulator is a Java desktop application that allows a user to create fictional borrower profiles, add credit accounts to those profiles, and generate a simulated credit score. The score will be based on credit factors such as payment history, credit utilization, and length of credit history. The application will also explain how each factor affected the final score.
 
 This application is intended for students and people who want to understand the basic factors that may influence a credit score. This project interests me because I am interested in Fintech, economics, and financial systems.  I want to learn how financial information can be represented using Java classes and transformed into an understandable credit assessment.
 
