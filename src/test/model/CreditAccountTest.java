@@ -1,0 +1,29 @@
+package model;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import org.junit.jupiter.api.Test;
+
+public class CreditAccountTest {
+
+    @Test
+    void testConstructorAndGetters() {
+        CreditAccount account = new CreditAccount("Student Visa", 2000, 500, 24, 1);
+
+        assertEquals("Student Visa", account.getAccountName());
+        assertEquals(2000, account.getCreditLimit());
+        assertEquals(500, account.getBalance());
+        assertEquals(24, account.getAgeInMonths());
+        assertEquals(1, account.getMissedPayments());
+        assertEquals(25, account.getUtilization());
+    }
+
+    @Test
+    void testInvalidNumbers() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", 0, 0, 0, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", 1000, -1, 0, 0));
+    }
+}
