@@ -14,8 +14,6 @@ The application will allow users to:
 - calculate a simulated credit score
 - view an explanation of the score
 
-Important: Credit Score Simulator is an educational application and must not be used for real lending decisions.
-
 ## First Milestone Scope
 
 The first version is intentionally small enough for a CPSC 210 project. It is a console application with three model
