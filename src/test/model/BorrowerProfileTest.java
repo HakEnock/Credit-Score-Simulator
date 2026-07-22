@@ -26,9 +26,28 @@ public class BorrowerProfileTest {
     }
 
     @Test
+    void testNullName() {
+        assertThrows(IllegalArgumentException.class, () -> new BorrowerProfile(null));
+    }
+
+    @Test
+    void testEmptyAggregateValues() {
+        assertEquals(0, borrower.getTotalBalance());
+        assertEquals(0, borrower.getTotalCreditLimit());
+        assertEquals(0, borrower.getCreditUtilization());
+        assertEquals(0, borrower.getTotalMissedPayments());
+        assertEquals(0, borrower.getOldestAccountAgeInMonths());
+    }
+
+    @Test
+    void testAddNullAccount() {
+        assertThrows(IllegalArgumentException.class, () -> borrower.addAccount(null));
+    }
+
+    @Test
     void testAddMultipleAccountsAndTotals() {
-        borrower.addAccount(new CreditAccount("Visa", 1000, 200, 18, 0));
         borrower.addAccount(new CreditAccount("Mastercard", 3000, 400, 48, 1));
+        borrower.addAccount(new CreditAccount("Visa", 1000, 200, 18, 0));
 
         assertEquals(2, borrower.getAccounts().size());
         assertEquals(600, borrower.getTotalBalance());

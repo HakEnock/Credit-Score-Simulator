@@ -1,6 +1,7 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -26,6 +27,11 @@ public class CreditAssessmentSystemTest {
     }
 
     @Test
+    void testAddNullBorrower() {
+        assertThrows(IllegalArgumentException.class, () -> system.addBorrower(null));
+    }
+
+    @Test
     void testScoreWithNoAccounts() {
         assertEquals(300, system.calculateScore(borrower));
     }
@@ -42,6 +48,33 @@ public class CreditAssessmentSystemTest {
         borrower.addAccount(new CreditAccount("Visa", 1000, 600, 30, 2));
 
         assertEquals(570, system.calculateScore(borrower));
+    }
+
+    @Test
+    void testScoreWithMediumUtilizationAndHistory() {
+        borrower.addAccount(new CreditAccount("Visa", 1000, 400, 60, 0));
+
+        assertEquals(735, system.calculateScore(borrower));
+    }
+
+    @Test
+    void testScoreWithHighUtilizationAndShortHistory() {
+        borrower.addAccount(new CreditAccount("Visa", 1000, 800, 12, 0));
+
+        assertEquals(575, system.calculateScore(borrower));
+    }
+
+    @Test
+    void testScoreWithPaymentFloorAndVeryShortHistory() {
+        borrower.addAccount(new CreditAccount("Visa", 1000, 100, 0, 6));
+
+        assertEquals(575, system.calculateScore(borrower));
+    }
+
+    @Test
+    void testExplanationWithNoAccounts() {
+        assertEquals("Score: 300\nNo credit accounts have been added yet.",
+                system.getScoreExplanation(borrower));
     }
 
     @Test

@@ -25,5 +25,25 @@ public class CreditAccountTest {
                 () -> new CreditAccount("Visa", 0, 0, 0, 0));
         assertThrows(IllegalArgumentException.class,
                 () -> new CreditAccount("Visa", 1000, -1, 0, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", 1000, 0, -1, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", 1000, 0, 0, -1));
+    }
+
+    @Test
+    void testInvalidNames() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount(null, 1000, 0, 0, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("  ", 1000, 0, 0, 0));
+    }
+
+    @Test
+    void testNonFiniteNumbers() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", Double.NaN, 0, 0, 0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CreditAccount("Visa", 1000, Double.POSITIVE_INFINITY, 0, 0));
     }
 }
