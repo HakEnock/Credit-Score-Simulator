@@ -8,16 +8,16 @@ public class CreditAccount {
     private int ageInMonths;
     private int missedPayments;
 
-    // REQUIRES: creditLimit > 0, balance >= 0, ageInMonths >= 0,
-    //           missedPayments >= 0
-    // EFFECTS: creates a credit account with the given information
+    // EFFECTS: creates a credit account with the given information; throws
+    //          IllegalArgumentException if the name or account values are invalid
     public CreditAccount(String accountName, double creditLimit, double balance,
                          int ageInMonths, int missedPayments) {
         if (accountName == null || accountName.trim().isEmpty()) {
             throw new IllegalArgumentException("Account name cannot be blank");
         }
-        if (creditLimit <= 0 || balance < 0 || ageInMonths < 0 || missedPayments < 0) {
-            throw new IllegalArgumentException("Account numbers cannot be negative");
+        if (!Double.isFinite(creditLimit) || !Double.isFinite(balance)
+                || creditLimit <= 0 || balance < 0 || ageInMonths < 0 || missedPayments < 0) {
+            throw new IllegalArgumentException("Account values must be finite and within valid ranges");
         }
 
         this.accountName = accountName.trim();
