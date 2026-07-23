@@ -35,6 +35,8 @@ not the formulas used by Equifax, Experian, TransUnion, FICO, CapitalOne, or any
 - As a user, I want to be able to view all borrower profiles in my credit assessment system.
 - As a user, I want to be able to add multiple credit accounts to a selected borrower profile.
 - As a user, I want to be able to generate an explainable simulated credit score for a selected borrower.
+- As a user, I want the option to save all borrower profiles and their credit accounts so I can continue later.
+- As a user, I want the option to load my saved borrower profiles and accounts and continue where I left off.
 
 ## Running the Application
 
