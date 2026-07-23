@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+// Tests the CreditAssessmentSystem class.
+@ca.ubc.cs.ExcludeFromJacocoGeneratedReport
 public class CreditAssessmentSystemTest {
     private CreditAssessmentSystem system;
     private BorrowerProfile borrower;

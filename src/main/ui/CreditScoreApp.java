@@ -12,6 +12,7 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 // Console user interface for the Credit Score Simulator.
+@ca.ubc.cs.ExcludeFromJacocoGeneratedReport
 public class CreditScoreApp {
     private static final String JSON_STORE = "./data/credit-system.json";
     private CreditAssessmentSystem system;
@@ -34,31 +35,35 @@ public class CreditScoreApp {
         boolean running = true;
         System.out.println("Welcome to the Credit Score Simulator");
         System.out.println("For education only — not for real lending decisions.");
-
         while (running) {
             displayMenu();
             String command = input.nextLine().trim().toLowerCase();
-
-            if (command.equals("1")) {
-                createBorrower();
-            } else if (command.equals("2")) {
-                listBorrowers();
-            } else if (command.equals("3")) {
-                addAccount();
-            } else if (command.equals("4")) {
-                showScore();
-            } else if (command.equals("5")) {
-                saveSystem();
-            } else if (command.equals("6")) {
-                loadSystem();
-            } else if (command.equals("q")) {
-                running = false;
-            } else {
-                System.out.println("Please choose 1, 2, 3, 4, 5, 6, or q.");
-            }
+            running = processCommand(command);
         }
-
         System.out.println("Goodbye!");
+    }
+
+    // MODIFIES: this
+    // EFFECTS: processes the command; returns false when the user chooses to quit
+    private boolean processCommand(String command) {
+        if (command.equals("1")) {
+            createBorrower();
+        } else if (command.equals("2")) {
+            listBorrowers();
+        } else if (command.equals("3")) {
+            addAccount();
+        } else if (command.equals("4")) {
+            showScore();
+        } else if (command.equals("5")) {
+            saveSystem();
+        } else if (command.equals("6")) {
+            loadSystem();
+        } else if (command.equals("q")) {
+            return false;
+        } else {
+            System.out.println("Please choose 1, 2, 3, 4, 5, 6, or q.");
+        }
+        return true;
     }
 
     // EFFECTS: displays the main menu

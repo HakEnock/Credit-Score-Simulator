@@ -50,49 +50,49 @@ public class JsonWriterTest {
     @Test
     void testWriterGeneralCreditSystem() {
         try {
-            CreditAssessmentSystem system = new CreditAssessmentSystem();
-
-            BorrowerProfile alex = new BorrowerProfile("Alex Morgan");
-            alex.addAccount(new CreditAccount("Visa", 5000, 1000, 36, 1));
-            alex.addAccount(new CreditAccount("Mastercard", 3000, 300, 18, 0));
-            system.addBorrower(alex);
-            system.addBorrower(new BorrowerProfile("Sam Lee"));
-
+            CreditAssessmentSystem system = createGeneralSystem();
             JsonWriter writer =
                     new JsonWriter("./data/testWriterGeneralCreditSystem.json");
             writer.open();
             writer.write(system);
             writer.close();
-
             JsonReader reader =
                     new JsonReader("./data/testWriterGeneralCreditSystem.json");
             CreditAssessmentSystem savedSystem = reader.read();
-
-            assertEquals(2, savedSystem.getBorrowers().size());
-
-            BorrowerProfile savedAlex = savedSystem.getBorrowers().get(0);
-            assertEquals("Alex Morgan", savedAlex.getName());
-            assertEquals(2, savedAlex.getAccounts().size());
-
-            CreditAccount visa = savedAlex.getAccounts().get(0);
-            assertEquals("Visa", visa.getAccountName());
-            assertEquals(5000, visa.getCreditLimit());
-            assertEquals(1000, visa.getBalance());
-            assertEquals(36, visa.getAgeInMonths());
-            assertEquals(1, visa.getMissedPayments());
-
-            CreditAccount mastercard = savedAlex.getAccounts().get(1);
-            assertEquals("Mastercard", mastercard.getAccountName());
-            assertEquals(3000, mastercard.getCreditLimit());
-            assertEquals(300, mastercard.getBalance());
-            assertEquals(18, mastercard.getAgeInMonths());
-            assertEquals(0, mastercard.getMissedPayments());
-
-            BorrowerProfile savedSam = savedSystem.getBorrowers().get(1);
-            assertEquals("Sam Lee", savedSam.getName());
-            assertEquals(0, savedSam.getAccounts().size());
+            checkGeneralSystem(savedSystem);
         } catch (IOException exception) {
             fail("The populated credit system should be writable");
         }
+    }
+
+    private CreditAssessmentSystem createGeneralSystem() {
+        CreditAssessmentSystem system = new CreditAssessmentSystem();
+        BorrowerProfile alex = new BorrowerProfile("Alex Morgan");
+        alex.addAccount(new CreditAccount("Visa", 5000, 1000, 36, 1));
+        alex.addAccount(new CreditAccount("Mastercard", 3000, 300, 18, 0));
+        system.addBorrower(alex);
+        system.addBorrower(new BorrowerProfile("Sam Lee"));
+        return system;
+    }
+
+    private void checkGeneralSystem(CreditAssessmentSystem system) {
+        assertEquals(2, system.getBorrowers().size());
+        BorrowerProfile alex = system.getBorrowers().get(0);
+        assertEquals("Alex Morgan", alex.getName());
+        assertEquals(2, alex.getAccounts().size());
+        checkAccount("Visa", 5000, 1000, 36, 1, alex.getAccounts().get(0));
+        checkAccount("Mastercard", 3000, 300, 18, 0, alex.getAccounts().get(1));
+        BorrowerProfile sam = system.getBorrowers().get(1);
+        assertEquals("Sam Lee", sam.getName());
+        assertEquals(0, sam.getAccounts().size());
+    }
+
+    private void checkAccount(String name, double limit, double balance,
+                              int age, int missed, CreditAccount account) {
+        assertEquals(name, account.getAccountName());
+        assertEquals(limit, account.getCreditLimit());
+        assertEquals(balance, account.getBalance());
+        assertEquals(age, account.getAgeInMonths());
+        assertEquals(missed, account.getMissedPayments());
     }
 }

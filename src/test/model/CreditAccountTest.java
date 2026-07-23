@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+// Tests the CreditAccount class.
+@ca.ubc.cs.ExcludeFromJacocoGeneratedReport
 public class CreditAccountTest {
 
     @Test
