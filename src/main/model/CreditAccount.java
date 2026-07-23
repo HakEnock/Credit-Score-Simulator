@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents one fictional credit account belonging to a borrower.
-public class CreditAccount {
+public class CreditAccount implements Writable {
     private String accountName;
     private double creditLimit;
     private double balance;
@@ -30,6 +34,18 @@ public class CreditAccount {
     // EFFECTS: returns this account's utilization as a percentage
     public double getUtilization() {
         return balance / creditLimit * 100;
+    }
+
+    // EFFECTS: returns this credit account as a JSON object
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("accountName", accountName);
+        json.put("creditLimit", creditLimit);
+        json.put("balance", balance);
+        json.put("ageInMonths", ageInMonths);
+        json.put("missedPayments", missedPayments);
+        return json;
     }
 
     public String getAccountName() {

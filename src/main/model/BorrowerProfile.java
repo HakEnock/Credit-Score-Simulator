@@ -5,8 +5,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Represents a fictional borrower and their credit accounts.
-public class BorrowerProfile {
+public class BorrowerProfile implements Writable {
     private String name;
     private List<CreditAccount> accounts;
 
@@ -27,6 +32,26 @@ public class BorrowerProfile {
             throw new IllegalArgumentException("Credit account cannot be null");
         }
         accounts.add(account);
+    }
+
+    // EFFECTS: returns this borrower profile as a JSON object
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("name", name);
+        json.put("accounts", accountsToJson());
+        return json;
+    }
+
+    // EFFECTS: returns this borrower's accounts as a JSON array
+    private JSONArray accountsToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (CreditAccount account : accounts) {
+            jsonArray.put(account.toJson());
+        }
+
+        return jsonArray;
     }
 
     // EFFECTS: returns the total balance across all accounts

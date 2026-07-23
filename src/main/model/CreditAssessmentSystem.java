@@ -3,8 +3,13 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // Stores borrower profiles and produces simplified educational credit scores.
-public class CreditAssessmentSystem {
+public class CreditAssessmentSystem implements Writable {
     public static final int MINIMUM_SCORE = 300;
     public static final int MAXIMUM_SCORE = 850;
 
@@ -22,6 +27,25 @@ public class CreditAssessmentSystem {
             throw new IllegalArgumentException("Borrower cannot be null");
         }
         borrowers.add(borrower);
+    }
+
+    // EFFECTS: returns this credit assessment system as a JSON object
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("borrowers", borrowersToJson());
+        return json;
+    }
+
+    // EFFECTS: returns this system's borrowers as a JSON array
+    private JSONArray borrowersToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (BorrowerProfile borrower : borrowers) {
+            jsonArray.put(borrower.toJson());
+        }
+
+        return jsonArray;
     }
 
     // EFFECTS: returns a simulated score from 300 to 850; returns 300 when the
