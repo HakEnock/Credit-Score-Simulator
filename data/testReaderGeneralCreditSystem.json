@@ -1,0 +1,27 @@
+{
+    "borrowers": [
+        {
+            "name": "Alex Morgan",
+            "accounts": [
+                {
+                    "accountName": "Visa",
+                    "creditLimit": 5000,
+                    "balance": 1000,
+                    "ageInMonths": 36,
+                    "missedPayments": 1
+                },
+                {
+                    "accountName": "Mastercard",
+                    "creditLimit": 3000,
+                    "balance": 300,
+                    "ageInMonths": 18,
+                    "missedPayments": 0
+                }
+            ]
+        },
+        {
+            "name": "Sam Lee",
+            "accounts": []
+        }
+    ]
+}
