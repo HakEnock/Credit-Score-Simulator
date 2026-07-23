@@ -1,21 +1,30 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
 import model.BorrowerProfile;
 import model.CreditAccount;
 import model.CreditAssessmentSystem;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Console user interface for the Credit Score Simulator.
 public class CreditScoreApp {
+    private static final String JSON_STORE = "./data/credit-system.json";
     private CreditAssessmentSystem system;
     private Scanner input;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     // EFFECTS: creates and runs the credit score simulator
     public CreditScoreApp() {
         system = new CreditAssessmentSystem();
         input = new Scanner(System.in);
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runApp();
     }
 
@@ -38,10 +47,14 @@ public class CreditScoreApp {
                 addAccount();
             } else if (command.equals("4")) {
                 showScore();
+            } else if (command.equals("5")) {
+                saveSystem();
+            } else if (command.equals("6")) {
+                loadSystem();
             } else if (command.equals("q")) {
                 running = false;
             } else {
-                System.out.println("Please choose 1, 2, 3, 4, or q.");
+                System.out.println("Please choose 1, 2, 3, 4, 5, 6, or q.");
             }
         }
 
@@ -55,6 +68,8 @@ public class CreditScoreApp {
         System.out.println("2 - View borrower profiles");
         System.out.println("3 - Add credit account");
         System.out.println("4 - Generate score and explanation");
+        System.out.println("5 - Save credit assessment system");
+        System.out.println("6 - Load credit assessment system");
         System.out.println("q - Quit");
     }
 
@@ -115,6 +130,29 @@ public class CreditScoreApp {
         BorrowerProfile borrower = chooseBorrower();
         if (borrower != null) {
             System.out.println(system.getScoreExplanation(borrower));
+        }
+    }
+
+    // EFFECTS: saves the credit assessment system to file
+    private void saveSystem() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(system);
+            jsonWriter.close();
+            System.out.println("Credit assessment system saved.");
+        } catch (FileNotFoundException exception) {
+            System.out.println("Unable to save the credit assessment system.");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads the credit assessment system from file
+    private void loadSystem() {
+        try {
+            system = jsonReader.read();
+            System.out.println("Credit assessment system loaded.");
+        } catch (IOException exception) {
+            System.out.println("Unable to load the credit assessment system.");
         }
     }
 
